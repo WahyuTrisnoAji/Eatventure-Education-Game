@@ -1,0 +1,12 @@
+# OS generated files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Unity crash logs
+crash.dmp
+*.log
+
+# Temp files
+*.tmp
+*.temp
