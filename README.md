@@ -80,3 +80,13 @@ Eatventure_PC/
 1. Pasang Unity Editor `2021.3.45f1` melalui Unity Hub.
 2. Buka folder repositori sebagai proyek Unity.
 3. Buka `Assets/Scenes/MainScene.unity` lalu jalankan mode Play.
+
+
+| Skrip | Lokasi | Tanggung Jawab |
+| --- | --- | --- |
+| FoodData.cs | Assets/Script/FoodData.cs | Skema ScriptableObject untuk nama makanan, ikon, status sehat, dan teks umpan balik |
+| GameEvents.cs | Assets/Script/GameEvents.cs | Event bus statis untuk komunikasi antara logika game dan antarmuka |
+| GameManager.cs | Assets/Script/GameManager.cs | Manajemen sesi, pengacakan daftar makanan, penghitungan skor, dan evaluasi hasil akhir |
+| UIManager.cs | Assets/Script/UIManager.cs | Kontrol 7 panel UI, binding tombol, animasi panel umpan balik, efek suara, dan layar akhir |
+| MikoMovement.cs | Assets/Script/MikoMovement.cs | Coroutine perpindahan posisi pada kanvas UI, arah sprite, dan parameter Animator |
+| SettingsManager.cs | Assets/Script/SettingsManager.cs | Pengaturan volume master, mode layar penuh, resolusi layar, dan penyimpanan PlayerPrefs |
