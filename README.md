@@ -2,12 +2,15 @@
 Game simulasi edukasi 2D berbasis Unity untuk Windows PC dengan tema pemilihan makanan sehat. Repositori ini memuat kode sumber, aset game, konfigurasi proyek Unity, dan paket rilis versi 2.0.
 
 # Ringkasan Proyek
-Nama Produk         : Eatventure
-Versi Rilis         : 2.0
-Engine              : Unity
-Bahasa Pemrograman  : C#
-Peran Proyek        : Proyek Manager dan Developer dalam proyek tim
-Paket Rilis         : FinalBuild.zip berisi executable Windows
+| Aspek | Detail |
+| --- | --- |
+| Nama Produk | Eatventure |
+| Versi Rilis | 2.0 |
+| Platform Target | Windows x64 dengan resolusi default 1920x1080 |
+| Engine | Unity 2021.3.45f1 |
+| Bahasa Pemrograman | C# |
+| Peran Proyek | Project Manager dan Developer dalam proyek tim |
+| Paket Rilis | FinalBuild.zip berisi executable Windows |
 
 # Masalah
 - Media edukasi pola makan sehat umumnya berupa teks statis tanpa interaksi dan umpan balik langsung.
@@ -34,10 +37,14 @@ Paket Rilis         : FinalBuild.zip berisi executable Windows
 - 5 item backlog prioritas terdokumentasi untuk iterasi lanjutan pada aspek rilis, stabilitas UI, fleksibilitas skor, persistensi resolusi, dan pengujian otomatis.
 
 # Ruang Lingkup dan Deliverable
-Modul           : Alur Permainan | Animasi Karakter | Audio dan Pengaturan | Distribusi Dekstop
-Cakupan Fitur   : 10 tahap per sesi dengan pasangan acak 1 makanan sehat dan 1 makanan tidak sehat pada tombol kiri dan                       kanan | 20 aset FoodData terdiri dari 10 makanan sehat dan 10 makanan tidak sehat beserta teks umpan                         balik | Pergerakan karakter Miko menuju tombol pilihan, pembalikan arah sprite, dan transisi animasi diam                    ke lari | 7 panel UI meliputi menu utama, panduan, pengaturan, gameplay, jeda, umpan balik, dan hasil                        akhir | Musik latar berulang, efek suara benar dan salah, kontrol volume, mode layar penuh, dan daftar                       resolusi | Build Windows x64 terkompilasi dalam arsip FinalBuild.zip
-Status          : Selesai | Selesai | Selesai | Selesai
-
+| Modul | Cakupan Fitur | Status |
+| --- | --- | --- |
+| Alur Permainan | 10 tahap per sesi dengan pasangan acak 1 makanan sehat dan 1 makanan tidak sehat pada tombol kiri dan kanan | Selesai |
+| Data Konten | 20 aset FoodData terdiri dari 10 makanan sehat dan 10 makanan tidak sehat beserta teks umpan balik | Selesai |
+| Animasi Karakter | Pergerakan karakter Miko menuju tombol pilihan, pembalikan arah sprite, dan transisi animasi diam ke lari | Selesai |
+| Antarmuka Pengguna | 7 panel UI meliputi menu utama, panduan, pengaturan, gameplay, jeda, umpan balik, dan hasil akhir | Selesai |
+| Audio dan Pengaturan | Musik latar berulang, efek suara benar dan salah, kontrol volume, mode layar penuh, dan daftar resolusi | Selesai |
+| Distribusi Desktop | Build Windows x64 terkompilasi dalam arsip FinalBuild.zip | Selesai |
 
 # Alur dan Aturan Permainan
 1. Sistem mengacak dua daftar berisi 10 makanan sehat dan 10 makanan tidak sehat pada awal sesi.
@@ -50,9 +57,14 @@ Status          : Selesai | Selesai | Selesai | Selesai
 # Arsitektur Teknis
 Aplikasi menggunakan arsitektur scene tunggal pada `Assets/Scenes/MainScene.unity` dengan pemisahan data dan logika melalui `FoodData` dan `GameEvents`.
 
-Skrip           : FoodData.cs | GameEvents.cs | GameManager.cs | UIManager.cs | MikoMovement.cs | SettingsManager.cs
-Lokasi          : Assets/Script/FoodData.cs | Assets/Script/GameEvents.cs | Assets/Script/GameManager.cs |                                     Assets/Script/UIManager.cs | Assets/Script/UIManager.cs | Assets/Script/SettingsManager.cs
-Tanggung Jawab  : Skema ScriptableObject untuk nama makanan, ikon, status sehat, dan teks umpan balik | Event bus statis                       untuk komunikasi antara logika game dan antarmuka | Manajemen sesi, pengacakan daftar makanan,                               penghitungan skor, dan evaluasi hasil akhir | Coroutine perpindahan posisi pada kanvas UI, arah sprite,                      dan parameter Animator | Pengaturan volume master, mode layar penuh, resolusi layar, dan penyimpanan 
+| Skrip | Lokasi | Tanggung Jawab |
+| --- | --- | --- |
+| FoodData.cs | Assets/Script/FoodData.cs | Skema ScriptableObject untuk nama makanan, ikon, status sehat, dan teks umpan balik |
+| GameEvents.cs | Assets/Script/GameEvents.cs | Event bus statis untuk komunikasi antara logika game dan antarmuka |
+| GameManager.cs | Assets/Script/GameManager.cs | Manajemen sesi, pengacakan daftar makanan, penghitungan skor, dan evaluasi hasil akhir |
+| UIManager.cs | Assets/Script/UIManager.cs | Kontrol 7 panel UI, binding tombol, animasi panel umpan balik, efek suara, dan layar akhir |
+| MikoMovement.cs | Assets/Script/MikoMovement.cs | Coroutine perpindahan posisi pada kanvas UI, arah sprite, dan parameter Animator |
+| SettingsManager.cs | Assets/Script/SettingsManager.cs | Pengaturan volume master, mode layar penuh, resolusi layar, dan penyimpanan PlayerPrefs |
 
 # Struktur Direktori
 ```text
@@ -80,13 +92,3 @@ Eatventure_PC/
 1. Pasang Unity Editor `2021.3.45f1` melalui Unity Hub.
 2. Buka folder repositori sebagai proyek Unity.
 3. Buka `Assets/Scenes/MainScene.unity` lalu jalankan mode Play.
-
-
-| Skrip | Lokasi | Tanggung Jawab |
-| --- | --- | --- |
-| FoodData.cs | Assets/Script/FoodData.cs | Skema ScriptableObject untuk nama makanan, ikon, status sehat, dan teks umpan balik |
-| GameEvents.cs | Assets/Script/GameEvents.cs | Event bus statis untuk komunikasi antara logika game dan antarmuka |
-| GameManager.cs | Assets/Script/GameManager.cs | Manajemen sesi, pengacakan daftar makanan, penghitungan skor, dan evaluasi hasil akhir |
-| UIManager.cs | Assets/Script/UIManager.cs | Kontrol 7 panel UI, binding tombol, animasi panel umpan balik, efek suara, dan layar akhir |
-| MikoMovement.cs | Assets/Script/MikoMovement.cs | Coroutine perpindahan posisi pada kanvas UI, arah sprite, dan parameter Animator |
-| SettingsManager.cs | Assets/Script/SettingsManager.cs | Pengaturan volume master, mode layar penuh, resolusi layar, dan penyimpanan PlayerPrefs |
